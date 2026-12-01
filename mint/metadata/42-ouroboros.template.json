@@ -1,0 +1,14 @@
+{
+  "name": "42 - ouroboros",
+  "description": "A golden ouroboros - the serpent eating its own tail, ancient symbol of the eternal cycle - encircling the number 42. Like the 42 peer-learning loop, every end is a new beginning. Created by abasante for the 42 TokenizeArt project.",
+  "image": "ipfs://{{IMAGE_PNG_CID}}",
+  "image_svg": "ipfs://{{IMAGE_SVG_CID}}",
+  "artist": "abasante",
+  "external_url": "https://github.com/Otxobot/tokenizerArt",
+  "attributes": [
+    { "trait_type": "Artist", "value": "abasante" },
+    { "trait_type": "Title", "value": "ouroboros" },
+    { "trait_type": "School", "value": "42" },
+    { "trait_type": "Collection", "value": "TokenizeArt42" }
+  ]
+}
