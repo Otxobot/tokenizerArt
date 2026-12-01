@@ -5,8 +5,17 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "deploy:local": "hardhat run scripts/deploy.js",
-    "deploy:bscTestnet": "hardhat run scripts/deploy.js --network bscTestnet"
+    "deploy:bscTestnet": "hardhat run scripts/deploy.js --network bscTestnet",
+    "art:generate": "node ../mint/scripts/generateArt.js",
+    "ipfs:upload": "node ../mint/scripts/uploadToIpfs.js",
+    "ipfs:dry-run": "node ../mint/scripts/uploadToIpfs.js --dry-run",
+    "verify:bscTestnet": "hardhat run scripts/verify.js --network bscTestnet",
+    "mint:bscTestnet": "hardhat run ../mint/scripts/mint.js --network bscTestnet",
+    "show:bscTestnet": "hardhat run ../mint/scripts/showNft.js --network bscTestnet",
+    "node": "hardhat node",
+    "deploy:localhost": "hardhat run scripts/deploy.js --network localhost",
+    "mint:localhost": "hardhat run ../mint/scripts/mint.js --network localhost",
+    "show:localhost": "hardhat run ../mint/scripts/showNft.js --network localhost"
   },
   "author": "",
   "license": "ISC",

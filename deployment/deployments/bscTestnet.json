@@ -1,0 +1,10 @@
+{
+  "network": "bscTestnet",
+  "chainId": 97,
+  "contract": "TokenizeArt42",
+  "address": "0xAC08d3c17A286756a4A03491E1080cF28F041598",
+  "owner": "0xa7Da328814a2681244BAC09E776a6A0e93bafcA5",
+  "deploymentTx": "0xefa89547c1d118844a84cab16eb6c76bc124b9afa34bab8d34c064a00fe0738a",
+  "blockNumber": 145986695,
+  "deployedAt": "2026-12-01T18:38:25.497Z"
+}
