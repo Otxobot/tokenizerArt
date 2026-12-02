@@ -39,7 +39,7 @@ cd deployment
 npx hardhat test
 ```
 
-There are 15 tests, covering deployment, minting, `ownerOf` / `tokenURI`, the supply cap, transfers and approvals, and ownership privileges.
+There are 28 tests (15 for TokenizeArt42, 13 for the on-chain bonus contract), covering deployment, minting, `ownerOf` / `tokenURI`, the supply cap, transfers and approvals, and ownership privileges.
 
 ## 4. Try everything locally (optional)
 
@@ -124,12 +124,36 @@ Only the holder, or an address the holder approved, can transfer a token.
 
 Until step 2, the old owner keeps the rights. This avoids losing the contract to a mistyped address.
 
+## 12. Bonus: the on-chain contract (`TokenizeArt42OnChain`)
+
+The same scripts handle the bonus contract through the `CONTRACT` environment variable; the `onchain:*` npm scripts set it for you.
+
+```bash
+npm run art:onchain                   # regenerate code/contracts/OuroborosArt.sol from the artwork
+
+# local blockchain (free, no tBNB needed)
+npm run node                          # terminal 1
+npm run onchain:deploy:localhost      # terminal 2
+npm run onchain:mint:localhost
+npm run onchain:show:localhost
+
+# BSC Testnet (~0.00035 tBNB for the deployment)
+npm run onchain:deploy:bscTestnet
+npm run onchain:verify:bscTestnet
+npm run onchain:mint:bscTestnet
+npm run onchain:show:bscTestnet
+```
+
+- `mint` takes no token URI: the contract generates the metadata itself.
+- `show` decodes the `data:` URI returned by `tokenURI`, prints the metadata and saves the image to `mint/output/TokenizeArt42OnChain-<id>.svg`. Open that file in any browser to display the NFT.
+- Without the scripts, call `tokenURI(1)` (on BscScan *Read Contract*, for example) and paste the result into a browser's address bar: the browser decodes the JSON itself. Paste the `image` value the same way to see the artwork.
+
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | `No deployer account` | `PRIVATE_KEY` is missing in `deployment/.env`. |
-| `insufficient funds` | Get tBNB from the faucet. |
+| `insufficient funds` | Get tBNB from a faucet (the official one, or Chainlink / QuickNode / the BNB Chain Discord), or ask a classmate. Everything can be shown on a local chain instead. |
 | `Only the contract owner ... can mint` | The `.env` wallet is not the owner. |
 | `No deployment found for network` | Run `deploy` for that network first. |
 | Metadata fetch fails / HTTP 429 | Public IPFS gateways rate-limit; `show` already tries several, so retry later. |

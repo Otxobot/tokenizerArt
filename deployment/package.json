@@ -15,7 +15,15 @@
     "node": "hardhat node",
     "deploy:localhost": "hardhat run scripts/deploy.js --network localhost",
     "mint:localhost": "hardhat run ../mint/scripts/mint.js --network localhost",
-    "show:localhost": "hardhat run ../mint/scripts/showNft.js --network localhost"
+    "show:localhost": "hardhat run ../mint/scripts/showNft.js --network localhost",
+    "art:onchain": "node ../mint/scripts/generateOnChainArt.js",
+    "onchain:deploy:bscTestnet": "CONTRACT=TokenizeArt42OnChain hardhat run scripts/deploy.js --network bscTestnet",
+    "onchain:verify:bscTestnet": "CONTRACT=TokenizeArt42OnChain hardhat run scripts/verify.js --network bscTestnet",
+    "onchain:mint:bscTestnet": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/mint.js --network bscTestnet",
+    "onchain:show:bscTestnet": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/showNft.js --network bscTestnet",
+    "onchain:deploy:localhost": "CONTRACT=TokenizeArt42OnChain hardhat run scripts/deploy.js --network localhost",
+    "onchain:mint:localhost": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/mint.js --network localhost",
+    "onchain:show:localhost": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/showNft.js --network localhost"
   },
   "author": "",
   "license": "ISC",

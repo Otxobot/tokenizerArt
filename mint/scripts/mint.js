@@ -1,12 +1,15 @@
-// Mints the "42 - ouroboros" NFT on the deployed TokenizeArt42 contract.
+// Mints the "42 - ouroboros" NFT on a deployed contract.
 //
 //   cd deployment
 //   npx hardhat run ../mint/scripts/mint.js --network bscTestnet
+//   CONTRACT=TokenizeArt42OnChain npx hardhat run ../mint/scripts/mint.js --network bscTestnet
 //
 // Optional environment variables:
+//   CONTRACT=...          TokenizeArt42 (default) or TokenizeArt42OnChain
 //   MINT_TO=0x...         recipient (default: the owner/deployer wallet)
-//   TOKEN_URI=ipfs://...  metadata URI (default: the metadata CID recorded in
-//                         mint/ipfs-cids.json by uploadToIpfs.js)
+//   TOKEN_URI=ipfs://...  metadata URI, TokenizeArt42 only (default: the
+//                         metadata CID recorded in mint/ipfs-cids.json).
+//                         The on-chain contract builds its own metadata.
 //
 // Only the contract owner can mint: the script checks this before sending
 // the transaction, so a wrong wallet fails with a clear message.
@@ -15,6 +18,7 @@ const fs = require("fs");
 const path = require("path");
 const hre = require("hardhat");
 const {
+  selectedContractName,
   loadDeployment,
   explorerTxUrl,
   explorerTokenUrl,
@@ -31,25 +35,27 @@ function defaultTokenUri() {
 
 async function main() {
   const { ethers, network } = hre;
-  const deployment = loadDeployment(network.name);
+  const contractName = selectedContractName();
+  const isOnChain = contractName === "TokenizeArt42OnChain";
+  const deployment = loadDeployment(network.name, contractName);
   const [signer] = await ethers.getSigners();
-  const nft = await ethers.getContractAt("TokenizeArt42", deployment.address, signer);
+  const nft = await ethers.getContractAt(contractName, deployment.address, signer);
 
   const recipient = process.env.MINT_TO || signer.address;
-  const tokenUri = process.env.TOKEN_URI || defaultTokenUri();
   if (!ethers.isAddress(recipient)) throw new Error(`MINT_TO is not a valid address: ${recipient}`);
-  if (!tokenUri.startsWith("ipfs://")) throw new Error(`TOKEN_URI must be an ipfs:// URI: ${tokenUri}`);
+  const tokenUri = isOnChain ? null : process.env.TOKEN_URI || defaultTokenUri();
+  if (tokenUri && !tokenUri.startsWith("ipfs://")) throw new Error(`TOKEN_URI must be an ipfs:// URI: ${tokenUri}`);
 
   const contractOwner = await nft.owner();
   if (contractOwner.toLowerCase() !== signer.address.toLowerCase()) {
     throw new Error(`Only the contract owner (${contractOwner}) can mint; current wallet is ${signer.address}.`);
   }
 
-  console.log(`Contract:  ${deployment.address} (${network.name})`);
+  console.log(`Contract:  ${contractName} ${deployment.address} (${network.name})`);
   console.log(`Recipient: ${recipient}`);
-  console.log(`Token URI: ${tokenUri}`);
+  console.log(`Token URI: ${tokenUri ?? "generated on-chain by the contract"}`);
 
-  const tx = await nft.mint(recipient, tokenUri);
+  const tx = isOnChain ? await nft.mint(recipient) : await nft.mint(recipient, tokenUri);
   console.log(`Minting... tx ${tx.hash}`);
   const receipt = await tx.wait();
 
@@ -67,7 +73,8 @@ async function main() {
 
   console.log(`\n✔ Minted token #${tokenId}`);
   console.log(`  ownerOf(${tokenId}) = ${await nft.ownerOf(tokenId)}`);
-  console.log(`  tokenURI(${tokenId}) = ${await nft.tokenURI(tokenId)}`);
+  const mintedUri = await nft.tokenURI(tokenId);
+  console.log(`  tokenURI(${tokenId}) = ${mintedUri.length > 90 ? `${mintedUri.slice(0, 90)}... (${mintedUri.length} chars)` : mintedUri}`);
   const txUrl = explorerTxUrl(network.name, tx.hash);
   if (txUrl) console.log(`  transaction: ${txUrl}`);
   const tokenUrl = explorerTokenUrl(network.name, deployment.address, tokenId);

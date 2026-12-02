@@ -15,5 +15,6 @@ deployment/coverage.json
 .vscode/
 
 tokenizerArtSubject.pdf
-deployment/deployments/localhost.json
-deployment/deployments/hardhat.json
+deployment/deployments/localhost*.json
+deployment/deployments/hardhat*.json
+mint/output/

@@ -43,7 +43,10 @@ README.md              this file: choices, reasons, deployment info
 package.json           npm workspace root (tooling lives in deployment/)
 code/
   contracts/TokenizeArt42.sol     the NFT smart contract
+  contracts/TokenizeArt42OnChain.sol  bonus: image + metadata on-chain
+  contracts/OuroborosArt.sol      bonus: the SVG as a Solidity library (generated)
   test/TokenizeArt42.test.js      unit tests (15)
+  test/TokenizeArt42OnChain.test.js   unit tests for the bonus (13)
 deployment/
   hardhat.config.js               compiler + BSC Testnet + BscScan verification
   .env.example                    secrets template (the real .env is git-ignored)
@@ -126,7 +129,7 @@ npm install                      # at the repository root
 cd deployment
 cp .env.example .env             # then fill in the values (never commit .env)
 
-npx hardhat test                 # run the 15 unit tests
+npx hardhat test                 # run the 28 unit tests
 
 npm run deploy:bscTestnet        # deploy the contract
 npm run verify:bscTestnet        # publish the source code on BscScan
@@ -137,6 +140,34 @@ npm run show:bscTestnet          # ownerOf, tokenURI, metadata and image links
 Optional: `npm run art:generate` re-draws the artwork, and `npm run ipfs:upload` pins it with its metadata on IPFS.
 Everything can also be tried on a local blockchain (`npm run node`, then the `:localhost` scripts).
 The full walkthrough, including how to display the NFT in MetaMask, is in [documentation/usage.md](documentation/usage.md).
+
+---
+
+## Bonus
+
+### ✅ A beautiful NFT
+The artwork is a polished, code-generated composition (see [Artwork](#artwork)).
+
+### ✅ On-chain inscription: `TokenizeArt42OnChain`
+A second contract where **both the image and the metadata live on-chain**, with no IPFS and no server:
+
+- The SVG is stored in the contract bytecode through the generated library [`OuroborosArt.sol`](code/contracts/OuroborosArt.sol).
+- `tokenURI(id)` builds the metadata JSON on the fly and returns it as `data:application/json;base64,...`. Its `image` is itself `data:image/svg+xml;base64,...`, so the whole NFT can be read from the contract alone.
+- The IPFS master SVG (66 KB) is too large for a contract (the EVM limit is 24 KB of code), so `buildCompactSvg()` renders the **same artwork in 8.5 KB** (2° sampling, integer coordinates, shared shapes). The whole contract is 15 KB.
+- Same rules as the main contract: owner-only minting, `MAX_SUPPLY = 42`, two-step ownership, renounce disabled, and no setter, so the art is immutable. Metadata: name `42 - ouroboros #<id>`, artist `abasante`.
+- 13 dedicated tests, including one that decodes `tokenURI` like a wallet and checks that the embedded image is exactly the generated SVG.
+
+**Deployment status:** fully tested locally, **not yet deployed on the BSC Testnet** (the deployment costs ~3.4M gas, about 0.00035 tBNB, and the faucets were unavailable). Demo it in one minute on a local blockchain:
+
+```bash
+cd deployment
+npm run node                          # terminal 1
+npm run onchain:deploy:localhost      # terminal 2
+npm run onchain:mint:localhost
+npm run onchain:show:localhost        # decodes the on-chain metadata, saves the image to mint/output/
+```
+
+On the testnet, the same flow is `onchain:deploy:bscTestnet`, `onchain:verify:bscTestnet`, `onchain:mint:bscTestnet` and `onchain:show:bscTestnet`.
 
 ---
 
