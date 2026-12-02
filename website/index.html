@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TokenizeArt42 Mint</title>
+    <meta name="description" content="Mint and explore the 42 - ouroboros NFT by abasante." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="favicon.svg" alt="" class="brand-logo" width="40" height="40" />
+        <div>
+          <h1>TokenizeArt42</h1>
+          <p class="tagline">"42 - ouroboros" by <strong>abasante</strong></p>
+        </div>
+      </div>
+      <div class="wallet">
+        <span id="wallet-status" class="wallet-status" hidden></span>
+        <button id="connect-button" class="button button-primary" type="button">Connect wallet</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Network + collection selection -->
+      <section class="controls" aria-label="Network and collection">
+        <div class="control">
+          <span class="control-label" id="network-label">Network</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="network-label" id="network-selector"></div>
+        </div>
+        <div class="control">
+          <span class="control-label" id="collection-label">Collection</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="collection-label" id="collection-selector"></div>
+        </div>
+      </section>
+
+      <div class="layout">
+        <!-- Contract information -->
+        <section class="panel" aria-labelledby="contract-title">
+          <h2 id="contract-title">Contract</h2>
+          <div id="contract-info" class="contract-info">
+            <p class="muted">Loading…</p>
+          </div>
+        </section>
+
+        <!-- Mint form -->
+        <section class="panel" aria-labelledby="mint-title">
+          <h2 id="mint-title">Mint</h2>
+          <form id="mint-form" class="form" novalidate>
+            <label class="field">
+              <span>Recipient</span>
+              <input id="mint-recipient" type="text" placeholder="0x… (default: your connected wallet)" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="field" id="mint-uri-field">
+              <span>Token URI (IPFS metadata)</span>
+              <input id="mint-uri" type="text" placeholder="ipfs://…" autocomplete="off" spellcheck="false" />
+            </label>
+            <p class="hint" id="mint-hint"></p>
+            <button id="mint-button" class="button button-primary button-wide" type="submit">Mint NFT</button>
+          </form>
+          <div id="mint-status" class="status" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- ownerOf lookup -->
+        <section class="panel" aria-labelledby="lookup-title">
+          <h2 id="lookup-title">Who owns it? <code>ownerOf</code></h2>
+          <form id="lookup-form" class="form form-inline" novalidate>
+            <label class="field">
+              <span>Token id</span>
+              <input id="lookup-token-id" type="number" min="1" step="1" value="1" inputmode="numeric" />
+            </label>
+            <button class="button" type="submit">Check owner</button>
+          </form>
+          <div id="lookup-result" class="status" role="status" aria-live="polite" hidden></div>
+        </section>
+      </div>
+
+      <!-- Gallery -->
+      <section class="gallery-section" aria-labelledby="gallery-title">
+        <div class="gallery-header">
+          <h2 id="gallery-title">Gallery</h2>
+          <button id="refresh-button" class="button" type="button">Refresh</button>
+        </div>
+        <div id="gallery" class="gallery"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        42 TokenizeArt project · ERC-721 on the BNB Smart Chain Testnet · Artist: abasante ·
+        <a href="https://github.com/Otxobot/tokenizerArt" target="_blank" rel="noopener">Source code</a>
+      </p>
+    </footer>
+
+    <script src="vendor/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

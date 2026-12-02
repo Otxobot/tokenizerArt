@@ -148,6 +148,26 @@ npm run onchain:show:bscTestnet
 - `show` decodes the `data:` URI returned by `tokenURI`, prints the metadata and saves the image to `mint/output/TokenizeArt42OnChain-<id>.svg`. Open that file in any browser to display the NFT.
 - Without the scripts, call `tokenURI(1)` (on BscScan *Read Contract*, for example) and paste the result into a browser's address bar: the browser decodes the JSON itself. Paste the `image` value the same way to see the artwork.
 
+## 13. Bonus: the minting website
+
+```bash
+cd deployment
+npm run website                       # open http://localhost:4242
+```
+
+1. Pick the **network** (BSC Testnet / Local chain) and the **collection** (IPFS / On-chain). The page shows the contract, its owner, how many tokens are minted, and the gallery, all read from the blockchain without a wallet.
+2. **Who owns it?** Enter a token id and click *Check owner* to call `ownerOf`.
+3. **Mint:** click *Connect wallet*, then *Mint NFT*. The page asks MetaMask to switch to (or add) the selected network. Leave *Recipient* empty to mint to your own wallet. For the IPFS collection, the token URI is prefilled from `mint/ipfs-cids.json`.
+
+Only the contract owner can mint: with any other wallet, the page explains why the button is disabled.
+
+**Minting on the local chain with MetaMask:**
+
+1. Run `npm run node` and deploy (`npm run deploy:localhost` and/or `npm run onchain:deploy:localhost`).
+2. In MetaMask, import Hardhat's first test account with the private key `0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80`. It is public and a test key only: never send real funds to it. This account deployed the contracts, so it is the owner.
+3. Select *Local chain* on the page and mint. The page adds the "Local chain" network (chainId 31337) to MetaMask if needed.
+4. After restarting the local chain, redeploy. If MetaMask complains about a nonce, use *Settings → Advanced → Clear activity tab data*.
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -156,5 +176,7 @@ npm run onchain:show:bscTestnet
 | `insufficient funds` | Get tBNB from a faucet (the official one, or Chainlink / QuickNode / the BNB Chain Discord), or ask a classmate. Everything can be shown on a local chain instead. |
 | `Only the contract owner ... can mint` | The `.env` wallet is not the owner. |
 | `No deployment found for network` | Run `deploy` for that network first. |
+| Website: "deployment record is outdated" / "could not decode result data" (local chain) | The local chain was restarted and starts empty: redeploy. |
+| Website: "No wallet found" | Install MetaMask. Reading the gallery and `ownerOf` works without one. |
 | Metadata fetch fails / HTTP 429 | Public IPFS gateways rate-limit; `show` already tries several, so retry later. |
 | MetaMask does not show the image | Enable *Display NFT media* and the IPFS gateway in settings. Images can take a moment to load. |

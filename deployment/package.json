@@ -23,7 +23,8 @@
     "onchain:show:bscTestnet": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/showNft.js --network bscTestnet",
     "onchain:deploy:localhost": "CONTRACT=TokenizeArt42OnChain hardhat run scripts/deploy.js --network localhost",
     "onchain:mint:localhost": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/mint.js --network localhost",
-    "onchain:show:localhost": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/showNft.js --network localhost"
+    "onchain:show:localhost": "CONTRACT=TokenizeArt42OnChain hardhat run ../mint/scripts/showNft.js --network localhost",
+    "website": "node ../website/server.js"
   },
   "author": "",
   "license": "ISC",
@@ -34,6 +35,7 @@
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "@resvg/resvg-js": "^2.6.2",
     "dotenv": "^16.4.5",
+    "ethers": "^6.17.0",
     "hardhat": "^2.29.2"
   },
   "private": true

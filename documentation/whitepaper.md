@@ -128,6 +128,11 @@ The metadata follows the ERC-721 metadata JSON schema:
 
 The on-chain SVG is a compact rendering of the same artwork (8.5 KB instead of 66 KB), generated into `code/contracts/OuroborosArt.sol` by `mint/scripts/generateOnChainArt.js`, because a contract's code is limited to 24 KB.
 
-## 8. Roadmap
+## 8. Bonus: minting website
 
-- **Minting website:** a web page to connect MetaMask, mint, and display the collection.
+`website/` is a single-page app (HTML/CSS/JS + ethers.js, no build step) served by a tiny local Node server.
+
+- It reads the contracts through the network's public RPC, so anyone can browse the gallery and check `ownerOf` without a wallet.
+- It uses MetaMask only to sign the mint transaction, after switching the wallet to the right network.
+- Contract addresses come from the deployment records written by `deploy.js`. The page checks that the contract at that address is the expected one, which detects a restarted local chain.
+- On-chain tokens are decoded in the browser (`data:` URIs). IPFS tokens are loaded through public gateways, with fallbacks.

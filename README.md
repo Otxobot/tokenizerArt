@@ -62,6 +62,9 @@ mint/
   scripts/uploadToIpfs.js         pins image + metadata on IPFS and checks them
   scripts/mint.js                 mints the NFT
   scripts/showNft.js              shows ownerOf / tokenURI / metadata / image
+website/
+  index.html, style.css, app.js   bonus: minting website (MetaMask + ethers.js)
+  server.js                       local server for the website (port 4242)
 documentation/
   whitepaper.md                   what the NFT is, how it works, metadata spec
   usage.md                        step-by-step guide to build, deploy, mint, display
@@ -168,6 +171,20 @@ npm run onchain:show:localhost        # decodes the on-chain metadata, saves the
 ```
 
 On the testnet, the same flow is `onchain:deploy:bscTestnet`, `onchain:verify:bscTestnet`, `onchain:mint:bscTestnet` and `onchain:show:bscTestnet`.
+
+### ✅ Minting website
+A web page to mint and display the NFTs with a graphical interface ([`website/`](website/)):
+
+```bash
+cd deployment && npm run website      # then open http://localhost:4242
+```
+
+- **Gallery:** every minted token with its image, name, artist and `ownerOf`, read live from the chain. No wallet needed.
+- **`ownerOf` lookup:** enter a token id to see its owner, with a link to BscScan.
+- **Mint:** connect MetaMask and mint. The page switches the wallet to the right network, or adds it. Only the contract owner can mint: the page checks it first and the contract enforces it.
+- **Switches** between the IPFS and on-chain collections, and between the BSC Testnet and a local chain. Views can be shared as links (`?network=localhost&collection=TokenizeArt42OnChain`).
+- **No build step and no CDN:** plain HTML/CSS/JS with ethers.js. A tiny dependency-free Node server (`website/server.js`) serves the page and the deployment records, so the page always uses the real contract addresses. It listens on `127.0.0.1` only and serves a fixed list of files.
+- **Untrusted metadata:** text is never inserted as HTML, and images are restricted to `ipfs://`, `https://` and `data:image/` sources.
 
 ---
 
