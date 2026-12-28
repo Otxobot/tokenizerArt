@@ -18,3 +18,5 @@ tokenizerArtSubject.pdf
 deployment/deployments/localhost*.json
 deployment/deployments/hardhat*.json
 mint/output/
+
+.devcontainer/
